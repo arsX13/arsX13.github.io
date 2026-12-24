@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arseni Riabkov | Portfolio</title>
-  <meta name="description" content="Data science projects by Arseni Riabkov" />
+  <meta name="description" content="Arseni Riabkov, data scientist and customer-facing technical specialist: projects, experience and skills" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -244,6 +244,45 @@
       font-size: 0.95rem;
     }
 
+    .cv-item ul {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-left: 1.2rem;
+    }
+
+    .cv-item li + li {
+      margin-top: 0.3rem;
+    }
+
+    .cv-item p .app-link {
+      font-size: inherit;
+    }
+
+    .skills {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .skills div {
+      display: grid;
+      grid-template-columns: 12rem 1fr;
+      gap: 0.25rem 1.5rem;
+    }
+
+    .skills dt {
+      font-weight: 600;
+    }
+
+    .skills dd {
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .skills div {
+        grid-template-columns: 1fr;
+      }
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -259,16 +298,14 @@
     <div class="container hero">
       <h1>Arseni Riabkov</h1>
       <p class="subtitle">
-        Data Scientist & Python Developer. Here is a selection of my projects.
+        Data scientist and customer-facing technical specialist. I build data pipelines and machine learning models, and turn complex results into clear guidance for customers and field teams.
       </p>
       <div class="actions">
         <!-- Upload a file named CV.pdf in the same folder as index.html -->
         <!-- Show again once CV.pdf is uploaded.
         <a href="CV.pdf" class="btn btn-primary" download>Download CV (PDF)</a> -->
         <a href="https://github.com/arsX13" target="_blank" class="btn btn-secondary">GitHub</a>
-        <!-- Fill in the addresses and show again.
-        <a href="https://linkedin.com" target="_blank" class="btn btn-secondary">LinkedIn</a>
-        <a href="mailto:you@example.com" class="btn btn-secondary">Email Me</a> -->
+        <a href="https://www.linkedin.com/in/arseni-riabkov/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
       </div>
     </div>
   </header>
@@ -341,29 +378,135 @@
       </div>
     </section> -->
 
-    <!-- CV Summary Section -->
-    <!-- Template, hidden until filled in.
-        <section id="experience">
-      <h2>Experience & Education</h2>
+    <section id="learning">
+      <h2>Now learning</h2>
+      <div class="cv-item">
+        <p>
+          I'm working through IBM's <a href="https://www.coursera.org/specializations/ibm-rag-and-agentic-ai" target="_blank" rel="noopener" class="app-link">RAG and Agentic AI</a> certificate, alongside advanced SQL. Next project: an app that answers questions from a set of documents, with monitoring that shows when its answers get worse.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
 
       <div class="cv-item">
         <div class="cv-item-header">
-          <span class="cv-role">Your Job Title</span>
-          <span class="cv-date">2023 – Present</span>
+          <h3 class="cv-role">Data Scientist</h3>
+          <span class="cv-date">Jan 2026 – Present</span>
         </div>
-        <div class="cv-company">Company Name · Location</div>
-        <p>Short summary of your main responsibilities, Python tools built, or key results achieved.</p>
+        <div class="cv-company">Freelance</div>
+        <ul>
+          <li>Support and advise researchers at the University of Konstanz.</li>
+          <li>Develop data infrastructure, pipelines and interactive dashboards.</li>
+          <li>Teach good coding practices.</li>
+        </ul>
       </div>
 
       <div class="cv-item">
         <div class="cv-item-header">
-          <span class="cv-role">Degree / University Name</span>
+          <h3 class="cv-role">Data Scientist</h3>
+          <span class="cv-date">May 2023 – Oct 2025</span>
+        </div>
+        <div class="cv-company">DRS RADA Technologies</div>
+        <ul>
+          <li>Built production data pipelines in Databricks with SQL, pandas and Airflow for more than 300 radar experiments, doubling processing speed.</li>
+          <li>Wrote a tool that decodes complex binary radar messages for model training and visualization.</li>
+          <li>Built a performance analysis tool for an AI system with MLflow, Plotly and DBSCAN clustering.</li>
+          <li>Analyzed raw radar signals to improve the features used by machine learning models.</li>
+          <li>Designed dashboards that explained results to technical and non-technical teams.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">Field Engineer</h3>
+          <span class="cv-date">Dec 2021 – May 2023</span>
+        </div>
+        <div class="cv-company">DRS RADA Technologies</div>
+        <ul>
+          <li>Delivered training, demos and integration support to customers in more than 10 countries.</li>
+          <li>Led field testing of more than five radar systems in development, solving integration issues in real time.</li>
+          <li>Set up radar systems to match customers' needs, and wrote the training programs for customers and colleagues.</li>
+          <li>Was the main technical contact between the AI, customer success and system engineering teams.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">Automotive Test Engineer</h3>
+          <span class="cv-date">Oct 2018 – Aug 2021</span>
+        </div>
+        <div class="cv-company">Confidential employer</div>
+        <ul>
+          <li>Planned, ran and analyzed vibration, stress and temperature tests of automotive systems, with more than 50 sensors at a time.</li>
+          <li>Wrote and updated standards for human safety and automotive vibration testing.</li>
+          <li>Built data pipelines and visualization tools in MATLAB.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">Mechanical Design Engineer</h3>
+          <span class="cv-date">Nov 2017 – Jul 2018</span>
+        </div>
+        <div class="cv-company">Confidential employer</div>
+        <ul>
+          <li>Designed mechanical parts and analyzed their strength and heat behavior in ANSYS.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">M.Sc. in Environmental Engineering</h3>
           <span class="cv-date">2019 – 2023</span>
         </div>
-        <div class="cv-company">Field of Study · Location</div>
-        <p>Relevant coursework, thesis topic, or academic highlights.</p>
+        <div class="cv-company">Tel Aviv University</div>
+        <p>Thesis: machine learning applications in groundwater monitoring.</p>
       </div>
-    </section> -->
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">B.Sc. in Mechanical Engineering (Biomechanics)</h3>
+          <span class="cv-date">2014 – 2018</span>
+        </div>
+        <div class="cv-company">Braude College</div>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">Data Engineering Professional Certificate</h3>
+          <span class="cv-date">2025</span>
+        </div>
+        <div class="cv-company">DeepLearning.AI, Coursera</div>
+        <p>Data architecture and pipelines on AWS. <a href="https://coursera.org/verify/professional-cert/JDHD1IZZX9TD" target="_blank" rel="noopener" class="app-link">Verify the certificate ↗</a></p>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-item-header">
+          <h3 class="cv-role">Data Scientist with Python</h3>
+          <span class="cv-date">2021 – 2022</span>
+        </div>
+        <div class="cv-company">DataCamp</div>
+        <p>More than 20 courses on Python, SQL, statistics, visualization, machine learning and NLP.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="cv-item skills">
+        <div><dt>Programming</dt><dd>Python (PySpark, pandas, scikit-learn, TensorFlow, Plotly, Dash, Hydra), SQL, MATLAB, Git</dd></div>
+        <div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, PyTorch, MLflow, Hugging Face</dd></div>
+        <div><dt>Data platforms</dt><dd>Databricks, Apache Spark, Apache Airflow, Azure</dd></div>
+        <div><dt>Engineering</dt><dd>SolidWorks, Siemens NX, ANSYS, spectrum and signal analyzers, vibration and shock testing (MIL-STD-810, ISO 2631-1)</dd></div>
+        <div><dt>Working with customers</dt><dd>Technical demos, client training, solution design</dd></div>
+        <div><dt>Languages</dt><dd>English and Hebrew (native), Russian (fluent), German (A2)</dd></div>
+      </dl>
+    </section>
 
   </main>
 
