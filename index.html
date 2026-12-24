@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name | Portfolio & Interactive Apps</title>
+  <title>Arseni Riabkov | Portfolio</title>
+  <meta name="description" content="Data science projects by Arseni Riabkov" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -162,6 +163,48 @@
       border: none;
     }
 
+    figure {
+      margin-bottom: 1.25rem;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    figcaption,
+    .tools {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .facts div {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .facts dt {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .facts dd {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
     /* CV / Experience List */
     .cv-item {
       background: var(--surface);
@@ -214,31 +257,65 @@
 
   <header>
     <div class="container hero">
-      <h1>Your Name</h1>
+      <h1>Arseni Riabkov</h1>
       <p class="subtitle">
-        Data Scientist & Python Developer. Below you can explore my background, download my full CV, and test live interactive apps directly in your browser.
+        Data Scientist & Python Developer. Here is a selection of my projects.
       </p>
       <div class="actions">
         <!-- Upload a file named CV.pdf in the same folder as index.html -->
-        <a href="CV.pdf" class="btn btn-primary" download>Download CV (PDF)</a>
-        <a href="https://github.com" target="_blank" class="btn btn-secondary">GitHub</a>
+        <!-- Show again once CV.pdf is uploaded.
+        <a href="CV.pdf" class="btn btn-primary" download>Download CV (PDF)</a> -->
+        <a href="https://github.com/arsX13" target="_blank" class="btn btn-secondary">GitHub</a>
+        <!-- Fill in the addresses and show again.
         <a href="https://linkedin.com" target="_blank" class="btn btn-secondary">LinkedIn</a>
-        <a href="mailto:you@example.com" class="btn btn-secondary">Email Me</a>
+        <a href="mailto:you@example.com" class="btn btn-secondary">Email Me</a> -->
       </div>
     </div>
   </header>
 
   <main class="container">
 
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article class="app-card">
+        <div class="app-header">
+          <h3>Predicting unsafe fluoride in India's groundwater</h3>
+          <a href="https://github.com/arsX13/fluoride-classifier" target="_blank" rel="noopener" class="app-link">Code on GitHub ↗</a>
+        </div>
+        <p class="app-desc">
+          Too much fluoride in drinking water damages teeth and bones. This project predicts which groundwater samples exceed the World Health Organization's guideline of 1.5 mg/L, using water chemistry, rainfall and soil maps.
+        </p>
+        <figure>
+          <img src="images/high_fluoride_map.png" width="1600" height="867" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." />
+          <figcaption>Samples above the WHO guideline (left) and above the Indian standard (right), 2001–2018.</figcaption>
+        </figure>
+        <dl class="facts">
+          <div><dt>Samples</dt><dd>108,308</dd></div>
+          <div><dt>High-fluoride samples found</dt><dd>75%</dd></div>
+          <div><dt>AUC</dt><dd>0.85</dd></div>
+        </dl>
+        <p class="app-desc">
+          A Random Forest, AdaBoost and a neural network are combined into an ensemble. Only 8% of samples are above the limit, so the models are tuned to miss few of them. The price is false alarms: about one warning in four is right, which suits choosing the wells to test first, not declaring water safe. Scores are from held-out samples; many come from wells also seen in training, so new wells would score lower.
+        </p>
+        <figure>
+          <img src="images/model_comparison.png" width="1400" height="617" loading="lazy" alt="Bar chart of recall, accuracy, AUC and combined score for the three models and the ensemble. All combined scores are between 0.78 and 0.79." />
+          <figcaption>Test scores of each model and the ensemble.</figcaption>
+        </figure>
+        <p class="tools">Python · scikit-learn · Keras · Optuna · Hydra · MLflow · GeoPandas</p>
+      </article>
+    </section>
+
     <!-- Interactive Apps Section -->
-    <section id="apps">
+    <!-- Template, hidden until filled in.
+        <section id="apps">
       <h2>Interactive Apps</h2>
 
-      <!-- App 1 -->
+      [ App 1 ]
       <div class="app-card">
         <div class="app-header">
           <h3>App 1: Demo Gradio Application</h3>
-          <!-- Replace href and iframe src with your own *.hf.space URL -->
+          [ Replace href and iframe src with your own *.hf.space URL ]
           <a href="https://hf.space" target="_blank" class="app-link">Open in full screen ↗</a>
         </div>
         <p class="app-desc">
@@ -249,7 +326,7 @@
         </div>
       </div>
 
-      <!-- App 2 (Duplicate this block to add more apps) -->
+      [ App 2 (Duplicate this block to add more apps) ]
       <div class="app-card">
         <div class="app-header">
           <h3>App 2: Your Second Tool</h3>
@@ -262,10 +339,11 @@
           <iframe src="about:blank" title="Placeholder for second app"></iframe>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <!-- CV Summary Section -->
-    <section id="experience">
+    <!-- Template, hidden until filled in.
+        <section id="experience">
       <h2>Experience & Education</h2>
 
       <div class="cv-item">
@@ -285,13 +363,13 @@
         <div class="cv-company">Field of Study · Location</div>
         <p>Relevant coursework, thesis topic, or academic highlights.</p>
       </div>
-    </section>
+    </section> -->
 
   </main>
 
   <footer>
     <div class="container">
-      © 2026 Your Name · Built with GitHub Pages & Gradio
+      © 2026 Arseni Riabkov · Built with GitHub Pages
     </div>
   </footer>
 
