@@ -1,0 +1,99 @@
+"""Checks of the website's index.html. Run with: python -m pytest tests"""
+
+import re
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from pathlib import Path
+
+INDEX = Path(__file__).parent.parent / "index.html"
+LINKEDIN = "https://www.linkedin.com/in/arseni-riabkov/"
+
+
+@dataclass
+class Page:
+    html: str
+    sections: list[str] = field(default_factory=list)
+    text: str = ""
+    links: list[dict[str, str]] = field(default_factory=list)
+    images: list[dict[str, str]] = field(default_factory=list)
+    meta: dict[str, str] = field(default_factory=dict)
+
+
+class _Reader(HTMLParser):
+    def __init__(self, page: Page):
+        super().__init__()
+        self.page = page
+        self.in_body = False
+
+    def handle_starttag(self, tag, attrs):
+        values = {name: value or "" for name, value in attrs}
+        if tag == "body":
+            self.in_body = True
+        elif tag == "section":
+            self.page.sections.append(values.get("id", ""))
+        elif tag == "a":
+            self.page.links.append(values)
+        elif tag == "img":
+            self.page.images.append(values)
+        elif tag == "meta":
+            name = values.get("property") or values.get("name")
+            if name:
+                self.page.meta[name] = values.get("content", "")
+
+    def handle_data(self, data):
+        if self.in_body:
+            self.page.text += data + " "
+
+
+def load_page(path: Path = INDEX) -> Page:
+    page = Page(path.read_text(encoding="utf-8"))
+    _Reader(page).feed(page.html)
+    page.text = " ".join(page.text.split())
+    return page
+
+
+def test_section_order():
+    assert load_page().sections == ["experience", "projects", "skills", "education"]
+
+
+def test_intro_has_the_three_facts():
+    intro = load_page().text.split("Experience")[0]
+    for fact in ("10+", "300+", "2×"):
+        assert fact in intro
+
+
+def test_linkedin_is_the_only_main_button():
+    main = [a for a in load_page().links if "btn-primary" in a.get("class", "")]
+    assert [a["href"] for a in main] == [LINKEDIN]
+
+
+def test_no_contact_details_or_template_text():
+    html = load_page().html  # comments included: they are public too
+    assert not re.search(r"[\w.+-]+@[\w-]+\.\w+|mailto:|tel:", html)
+    assert not re.search(r"\+\d{2,3}[\s-]?\d|\b0\d{1,2}[-\s]\d{6,7}\b", html)
+    assert "hf.space" not in html and "Your Second Tool" not in html
+
+
+def test_one_project_picture():
+    assert [i["src"] for i in load_page().images] == ["images/high_fluoride_map.png"]
+
+
+def test_company_named_once_and_no_repeated_skills():
+    text = load_page().text
+    assert text.count("DRS RADA Technologies") == 1
+    skills = text.split("Skills", 1)[1].split("Education", 1)[0]
+    assert skills.count("scikit-learn") == skills.count("TensorFlow") == 1
+
+
+def test_visible_keyboard_focus():
+    assert ":focus-visible" in load_page().html
+
+
+def test_link_preview():
+    page = load_page()
+    assert page.meta["og:title"] == "Arseni Riabkov, Data Scientist and Field Engineer"
+    assert page.meta["og:url"] == "https://arsx13.github.io/"
+    assert page.meta["og:image"] == "https://arsx13.github.io/images/high_fluoride_map.png"
+    assert page.meta["og:description"] == page.meta["description"]
+    assert page.meta["twitter:card"] == "summary_large_image"
+    assert 'rel="icon"' in page.html

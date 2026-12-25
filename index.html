@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arseni Riabkov | Portfolio</title>
-  <meta name="description" content="Arseni Riabkov, data scientist and customer-facing technical specialist: projects, experience and skills" />
+  <title>Arseni Riabkov, Data Scientist and Field Engineer</title>
+  <meta name="description" content="I build data pipelines and machine learning models, and I've trained customers and integrated radar systems in the field." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arseni Riabkov, Data Scientist and Field Engineer" />
+  <meta property="og:description" content="I build data pipelines and machine learning models, and I've trained customers and integrated radar systems in the field." />
+  <meta property="og:url" content="https://arsx13.github.io/" />
+  <meta property="og:image" content="https://arsx13.github.io/images/high_fluoride_map.png" />
+  <meta property="og:image:alt" content="Two maps of India showing groundwater samples high in fluoride" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='white'%3EAR%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -24,496 +32,402 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--surface);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.25rem;
+      padding: 0 1.25rem;
     }
 
-    /* Header & Hero */
+    /* Intro */
     header {
-      background: var(--surface);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
-      padding: 3rem 0;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      padding: 2.5rem 0 2rem;
     }
 
     h1 {
       font-size: 2.25rem;
-      font-weight: 700;
+      line-height: 1.2;
       letter-spacing: -0.02em;
     }
 
-    .subtitle {
-      font-size: 1.15rem;
+    .role {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .intro {
       color: var(--muted);
-      max-width: 650px;
+      font-size: 1.1rem;
+      max-width: 40rem;
+      margin-top: 0.5rem;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-top: 0.5rem;
+      margin-top: 1.25rem;
     }
 
     .btn {
-      display: inline-block;
-      padding: 0.65rem 1.25rem;
+      padding: 0.6rem 1.25rem;
+      border: 1px solid transparent;
       border-radius: 8px;
       font-weight: 600;
-      text-decoration: none;
       font-size: 0.95rem;
-      transition: background-color 0.15s ease;
+      text-decoration: none;
     }
 
     .btn-primary {
-      background-color: var(--accent);
+      background: var(--accent);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
+      background: var(--accent-hover);
     }
 
     .btn-secondary {
-      background-color: var(--bg);
+      background: var(--surface);
+      border-color: #cbd5e1;
       color: var(--text);
-      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
-      background-color: #e2e8f0;
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 3rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--border);
-    }
-
-    /* App Cards */
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
-
-    .app-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .app-card h3 {
-      font-size: 1.25rem;
-    }
-
-    .app-link {
-      font-size: 0.875rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .app-link:hover {
-      text-decoration: underline;
-    }
-
-    .app-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .iframe-wrapper {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #f1f5f9;
-    }
-
-    iframe {
-      display: block;
-      width: 100%;
-      height: 520px;
-      border: none;
-    }
-
-    figure {
-      margin-bottom: 1.25rem;
-    }
-
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #ffffff;
-    }
-
-    figcaption,
-    .tools {
-      color: var(--muted);
-      font-size: 0.875rem;
-      margin-top: 0.5rem;
+      background: var(--border);
     }
 
     .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 3rem;
-      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem 2rem;
+      margin-top: 1.75rem;
     }
 
     .facts div {
       display: flex;
       flex-direction: column-reverse;
+      justify-content: flex-end;
     }
 
     .facts dt {
       color: var(--muted);
-      font-size: 0.875rem;
+      font-size: 0.95rem;
+      line-height: 1.4;
     }
 
     .facts dd {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 700;
+      line-height: 1.3;
     }
 
-    /* CV / Experience List */
-    .cv-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
+    /* Sections: dates or labels on the left, content on the right */
+    section {
+      padding: 1.75rem 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.5rem;
       margin-bottom: 1rem;
     }
 
-    .cv-item-header {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .cv-role {
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .cv-date {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .cv-company {
-      color: var(--accent);
-      font-weight: 500;
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cv-item p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .cv-item ul {
-      color: var(--muted);
-      font-size: 0.95rem;
-      padding-left: 1.2rem;
-    }
-
-    .cv-item li + li {
-      margin-top: 0.3rem;
-    }
-
-    .cv-item p .app-link {
-      font-size: inherit;
-    }
-
-    .skills {
+    .row {
       display: grid;
-      gap: 0.85rem;
-    }
-
-    .skills div {
-      display: grid;
-      grid-template-columns: 12rem 1fr;
+      grid-template-columns: 11rem 1fr;
       gap: 0.25rem 1.5rem;
     }
 
-    .skills dt {
+    .row + .row {
+      margin-top: 1.25rem;
+    }
+
+    .compact .row + .row {
+      margin-top: 0.75rem;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    h3 + h4 {
+      margin-top: 0.15rem;
+    }
+
+    h4 .date {
+      font-weight: 400;
+      margin-left: 0.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    .row ul,
+    .row p,
+    .row dd,
+    .project p {
+      color: var(--muted);
+    }
+
+    li {
+      margin-top: 0.2rem;
+    }
+
+    .row dt {
       font-weight: 600;
     }
 
-    .skills dd {
-      color: var(--muted);
+    /* Project */
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
     }
 
-    @media (max-width: 600px) {
-      .skills div {
-        grid-template-columns: 1fr;
-      }
+    .project p {
+      margin-top: 0.6rem;
+    }
+
+    .project img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+    }
+
+    .project .tools {
+      font-size: 0.875rem;
     }
 
     footer {
-      text-align: center;
+      border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.875rem;
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 2rem 0 1.5rem;
+      }
+
+      .facts,
+      .row,
+      .project {
+        grid-template-columns: 1fr;
+      }
+
+      .facts {
+        gap: 0.75rem;
+      }
+
+      .facts div {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        align-items: center;
+      }
+
+      .facts dd {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .project {
+        padding: 1rem;
+      }
+
+      h4 .date {
+        display: block;
+        margin-left: 0;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="container hero">
+    <div class="container">
       <h1>Arseni Riabkov</h1>
-      <p class="subtitle">
-        Data scientist and customer-facing technical specialist. I build data pipelines and machine learning models, and turn complex results into clear guidance for customers and field teams.
-      </p>
+      <p class="role">Data Scientist and Field Engineer</p>
+      <p class="intro">I build data pipelines and machine learning models, and I've trained customers and integrated radar systems in the field.</p>
       <div class="actions">
-        <!-- Upload a file named CV.pdf in the same folder as index.html -->
-        <!-- Show again once CV.pdf is uploaded.
-        <a href="CV.pdf" class="btn btn-primary" download>Download CV (PDF)</a> -->
-        <a href="https://github.com/arsX13" target="_blank" class="btn btn-secondary">GitHub</a>
-        <a href="https://www.linkedin.com/in/arseni-riabkov/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/arseni-riabkov/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        <a href="https://github.com/arsX13" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
       </div>
+      <dl class="facts">
+        <div><dt>countries with customer training, demos and support</dt><dd>10+</dd></div>
+        <div><dt>radar experiments in my data pipelines</dt><dd>300+</dd></div>
+        <div><dt>faster data processing</dt><dd>2×</dd></div>
+      </dl>
     </div>
   </header>
 
   <main class="container">
 
-    <section id="projects">
-      <h2>Projects</h2>
-
-      <article class="app-card">
-        <div class="app-header">
-          <h3>Predicting unsafe fluoride in India's groundwater</h3>
-          <a href="https://github.com/arsX13/fluoride-classifier" target="_blank" rel="noopener" class="app-link">Code on GitHub ↗</a>
-        </div>
-        <p class="app-desc">
-          Too much fluoride in drinking water damages teeth and bones. This project predicts which groundwater samples exceed the World Health Organization's guideline of 1.5 mg/L, using water chemistry, rainfall and soil maps.
-        </p>
-        <figure>
-          <img src="images/high_fluoride_map.png" width="1600" height="867" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." />
-          <figcaption>Samples above the WHO guideline (left) and above the Indian standard (right), 2001–2018.</figcaption>
-        </figure>
-        <dl class="facts">
-          <div><dt>Samples</dt><dd>108,308</dd></div>
-          <div><dt>High-fluoride samples found</dt><dd>75%</dd></div>
-          <div><dt>AUC</dt><dd>0.85</dd></div>
-        </dl>
-        <p class="app-desc">
-          A Random Forest, AdaBoost and a neural network are combined into an ensemble. Only 8% of samples are above the limit, so the models are tuned to miss few of them. The price is false alarms: about one warning in four is right, which suits choosing the wells to test first, not declaring water safe. Scores are from held-out samples; many come from wells also seen in training, so new wells would score lower.
-        </p>
-        <figure>
-          <img src="images/model_comparison.png" width="1400" height="617" loading="lazy" alt="Bar chart of recall, accuracy, AUC and combined score for the three models and the ensemble. All combined scores are between 0.78 and 0.79." />
-          <figcaption>Test scores of each model and the ensemble.</figcaption>
-        </figure>
-        <p class="tools">Python · scikit-learn · Keras · Optuna · Hydra · MLflow · GeoPandas</p>
-      </article>
-    </section>
-
-    <!-- Interactive Apps Section -->
-    <!-- Template, hidden until filled in.
-        <section id="apps">
-      <h2>Interactive Apps</h2>
-
-      [ App 1 ]
-      <div class="app-card">
-        <div class="app-header">
-          <h3>App 1: Demo Gradio Application</h3>
-          [ Replace href and iframe src with your own *.hf.space URL ]
-          <a href="https://hf.space" target="_blank" class="app-link">Open in full screen ↗</a>
-        </div>
-        <p class="app-desc">
-          A brief one-sentence explanation of what this tool does and what kind of input the user should try. (Note: Free Spaces may take ~20 seconds to wake up on first load.)
-        </p>
-        <div class="iframe-wrapper">
-          <iframe src="https://hf.space" loading="lazy"></iframe>
-        </div>
-      </div>
-
-      [ App 2 (Duplicate this block to add more apps) ]
-      <div class="app-card">
-        <div class="app-header">
-          <h3>App 2: Your Second Tool</h3>
-          <a href="https://hf.space" target="_blank" class="app-link">Open in full screen ↗</a>
-        </div>
-        <p class="app-desc">
-          Replace the iframe URL below with your second Hugging Face Space direct link (`https://hf.space`).
-        </p>
-        <div class="iframe-wrapper">
-          <iframe src="about:blank" title="Placeholder for second app"></iframe>
-        </div>
-      </div>
-    </section> -->
-
-    <section id="learning">
-      <h2>Now learning</h2>
-      <div class="cv-item">
-        <p>
-          I'm working through IBM's <a href="https://www.coursera.org/specializations/ibm-rag-and-agentic-ai" target="_blank" rel="noopener" class="app-link">RAG and Agentic AI</a> certificate, alongside advanced SQL. Next project: an app that answers questions from a set of documents, with monitoring that shows when its answers get worse.
-        </p>
-      </div>
-    </section>
-
     <section id="experience">
       <h2>Experience</h2>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Data Scientist</h3>
-          <span class="cv-date">Jan 2026 – Present</span>
+      <article class="row">
+        <p class="date">Jan 2026 – Present</p>
+        <div>
+          <h3>Freelance</h3>
+          <h4>Data Scientist</h4>
+          <ul>
+            <li>Support and advise researchers at the University of Konstanz.</li>
+            <li>Develop data infrastructure, pipelines and interactive dashboards.</li>
+            <li>Teach good coding practices.</li>
+          </ul>
         </div>
-        <div class="cv-company">Freelance</div>
-        <ul>
-          <li>Support and advise researchers at the University of Konstanz.</li>
-          <li>Develop data infrastructure, pipelines and interactive dashboards.</li>
-          <li>Teach good coding practices.</li>
-        </ul>
-      </div>
+      </article>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Data Scientist</h3>
-          <span class="cv-date">May 2023 – Oct 2025</span>
+      <article class="row">
+        <p class="date">Dec 2021 – Oct 2025</p>
+        <div>
+          <h3>DRS RADA Technologies</h3>
+          <h4>Data Scientist <span class="date">May 2023 – Oct 2025</span></h4>
+          <ul>
+            <li>Built production data pipelines in Databricks with SQL, pandas and Airflow for more than 300 radar experiments, doubling processing speed.</li>
+            <li>Wrote a tool that decodes complex binary radar messages for model training and visualization.</li>
+            <li>Built a performance analysis tool for an AI system with MLflow, Plotly and DBSCAN clustering.</li>
+            <li>Designed dashboards that explained results to technical and non-technical teams.</li>
+          </ul>
+          <h4>Field Engineer <span class="date">Dec 2021 – May 2023</span></h4>
+          <ul>
+            <li>Delivered training, demos and integration support to customers in more than 10 countries.</li>
+            <li>Led field testing of more than five radar systems in development, solving integration issues in real time.</li>
+            <li>Set up radar systems to match customers' needs, and wrote the training programs for customers and colleagues.</li>
+            <li>Was the main technical contact between the AI, customer success and system engineering teams.</li>
+          </ul>
         </div>
-        <div class="cv-company">DRS RADA Technologies</div>
-        <ul>
-          <li>Built production data pipelines in Databricks with SQL, pandas and Airflow for more than 300 radar experiments, doubling processing speed.</li>
-          <li>Wrote a tool that decodes complex binary radar messages for model training and visualization.</li>
-          <li>Built a performance analysis tool for an AI system with MLflow, Plotly and DBSCAN clustering.</li>
-          <li>Analyzed raw radar signals to improve the features used by machine learning models.</li>
-          <li>Designed dashboards that explained results to technical and non-technical teams.</li>
-        </ul>
-      </div>
+      </article>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Field Engineer</h3>
-          <span class="cv-date">Dec 2021 – May 2023</span>
+      <article class="row">
+        <p class="date">Nov 2017 – Aug 2021</p>
+        <div>
+          <h3>Earlier</h3>
+          <h4>Automotive Test Engineer <span class="date">Oct 2018 – Aug 2021 · Employer confidential</span></h4>
+          <p>Ran and analyzed vibration, stress and temperature tests with more than 50 sensors, and wrote testing standards.</p>
+          <h4>Mechanical Design Engineer <span class="date">Nov 2017 – Jul 2018 · Employer confidential</span></h4>
+          <p>Designed mechanical parts and analyzed their strength and heat behavior in ANSYS.</p>
         </div>
-        <div class="cv-company">DRS RADA Technologies</div>
-        <ul>
-          <li>Delivered training, demos and integration support to customers in more than 10 countries.</li>
-          <li>Led field testing of more than five radar systems in development, solving integration issues in real time.</li>
-          <li>Set up radar systems to match customers' needs, and wrote the training programs for customers and colleagues.</li>
-          <li>Was the main technical contact between the AI, customer success and system engineering teams.</li>
-        </ul>
-      </div>
-
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Automotive Test Engineer</h3>
-          <span class="cv-date">Oct 2018 – Aug 2021</span>
-        </div>
-        <div class="cv-company">Confidential employer</div>
-        <ul>
-          <li>Planned, ran and analyzed vibration, stress and temperature tests of automotive systems, with more than 50 sensors at a time.</li>
-          <li>Wrote and updated standards for human safety and automotive vibration testing.</li>
-          <li>Built data pipelines and visualization tools in MATLAB.</li>
-        </ul>
-      </div>
-
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Mechanical Design Engineer</h3>
-          <span class="cv-date">Nov 2017 – Jul 2018</span>
-        </div>
-        <div class="cv-company">Confidential employer</div>
-        <ul>
-          <li>Designed mechanical parts and analyzed their strength and heat behavior in ANSYS.</li>
-        </ul>
-      </div>
+      </article>
     </section>
 
-    <section id="education">
+    <section id="projects">
+      <h2>Project</h2>
+
+      <article class="project">
+        <figure>
+          <img src="images/high_fluoride_map.png" width="1600" height="867" loading="lazy" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." />
+          <figcaption>Samples above the World Health Organization's guideline (left) and the Indian standard (right), 2001–2018.</figcaption>
+        </figure>
+        <div>
+          <h3>Predicting unsafe fluoride in India's groundwater</h3>
+          <p>Predicts which groundwater samples in India exceed the World Health Organization's fluoride guideline, from water chemistry, rainfall and soil maps.</p>
+          <p>Trained and tested on 108,308 samples. It finds three out of four unsafe samples; about one warning in four is right, so it helps choose which wells to test first.</p>
+          <p>Most test wells also appear in the training data, so expect lower scores for new wells.</p>
+          <p class="tools">Python · scikit-learn · Keras · Optuna · Hydra · MLflow · GeoPandas</p>
+          <p><a href="https://github.com/arsX13/fluoride-classifier" target="_blank" rel="noopener">Code on GitHub ↗</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" class="compact">
+      <h2>Skills</h2>
+      <dl>
+        <div class="row"><dt>Data and machine learning</dt><dd>Python, SQL, PySpark, pandas, scikit-learn, TensorFlow, PyTorch, MLflow, Databricks, Airflow, Azure, Plotly, Dash, Git</dd></div>
+        <div class="row"><dt>Customers and field work</dt><dd>Technical demos, customer training, solution design, system integration, field testing</dd></div>
+        <div class="row"><dt>Languages</dt><dd>English and Hebrew (native), Russian (fluent), German (A2)</dd></div>
+      </dl>
+    </section>
+
+    <section id="education" class="compact">
       <h2>Education</h2>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">M.Sc. in Environmental Engineering</h3>
-          <span class="cv-date">2019 – 2023</span>
+      <div class="row">
+        <p class="date">2019 – 2023</p>
+        <div>
+          <h3>M.Sc. in Environmental Engineering</h3>
+          <p>Tel Aviv University. Thesis: machine learning applications in groundwater monitoring.</p>
         </div>
-        <div class="cv-company">Tel Aviv University</div>
-        <p>Thesis: machine learning applications in groundwater monitoring.</p>
       </div>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">B.Sc. in Mechanical Engineering (Biomechanics)</h3>
-          <span class="cv-date">2014 – 2018</span>
+      <div class="row">
+        <p class="date">2014 – 2018</p>
+        <div>
+          <h3>B.Sc. in Mechanical Engineering (Biomechanics)</h3>
+          <p>Braude College</p>
         </div>
-        <div class="cv-company">Braude College</div>
       </div>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Data Engineering Professional Certificate</h3>
-          <span class="cv-date">2025</span>
+      <div class="row">
+        <p class="date">2025</p>
+        <div>
+          <h3>Data Engineering Professional Certificate</h3>
+          <p>DeepLearning.AI, Coursera. <a href="https://coursera.org/verify/professional-cert/JDHD1IZZX9TD" target="_blank" rel="noopener">Verify the certificate ↗</a></p>
         </div>
-        <div class="cv-company">DeepLearning.AI, Coursera</div>
-        <p>Data architecture and pipelines on AWS. <a href="https://coursera.org/verify/professional-cert/JDHD1IZZX9TD" target="_blank" rel="noopener" class="app-link">Verify the certificate ↗</a></p>
       </div>
 
-      <div class="cv-item">
-        <div class="cv-item-header">
-          <h3 class="cv-role">Data Scientist with Python</h3>
-          <span class="cv-date">2021 – 2022</span>
+      <div class="row">
+        <p class="date">2021 – 2022</p>
+        <div>
+          <h3>Data Scientist with Python</h3>
+          <p>DataCamp, more than 20 courses</p>
         </div>
-        <div class="cv-company">DataCamp</div>
-        <p>More than 20 courses on Python, SQL, statistics, visualization, machine learning and NLP.</p>
       </div>
-    </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <dl class="cv-item skills">
-        <div><dt>Programming</dt><dd>Python (PySpark, pandas, scikit-learn, TensorFlow, Plotly, Dash, Hydra), SQL, MATLAB, Git</dd></div>
-        <div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, PyTorch, MLflow, Hugging Face</dd></div>
-        <div><dt>Data platforms</dt><dd>Databricks, Apache Spark, Apache Airflow, Azure</dd></div>
-        <div><dt>Engineering</dt><dd>SolidWorks, Siemens NX, ANSYS, spectrum and signal analyzers, vibration and shock testing (MIL-STD-810, ISO 2631-1)</dd></div>
-        <div><dt>Working with customers</dt><dd>Technical demos, client training, solution design</dd></div>
-        <div><dt>Languages</dt><dd>English and Hebrew (native), Russian (fluent), German (A2)</dd></div>
-      </dl>
+      <div class="row">
+        <p class="date">Currently</p>
+        <p>IBM RAG and Agentic AI certificate, and advanced SQL.</p>
+      </div>
     </section>
 
   </main>
 
   <footer>
-    <div class="container">
-      © 2026 Arseni Riabkov · Built with GitHub Pages
-    </div>
+    <div class="container">© 2026 Arseni Riabkov</div>
   </footer>
 
 </body>
