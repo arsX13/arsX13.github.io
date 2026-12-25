@@ -7,6 +7,7 @@ from pathlib import Path
 
 INDEX = Path(__file__).parent.parent / "index.html"
 LINKEDIN = "https://www.linkedin.com/in/arseni-riabkov/"
+PHONE = re.compile(r"(?:\+|\(?0)\d[\d\s()./-]{7,}\d")
 
 
 @dataclass
@@ -70,8 +71,24 @@ def test_linkedin_is_the_only_main_button():
 def test_no_contact_details_or_template_text():
     html = load_page().html  # comments included: they are public too
     assert not re.search(r"[\w.+-]+@[\w-]+\.\w+|mailto:|tel:", html)
-    assert not re.search(r"\+\d{2,3}[\s-]?\d|\b0\d{1,2}[-\s]\d{6,7}\b", html)
+    assert not PHONE.search(html)
     assert "hf.space" not in html and "Your Second Tool" not in html
+
+
+def test_phone_pattern_finds_common_formats():
+    for number in ("055-555-0100", "0555550100", "+1 555 010 0100", "+49 (0)555 0100", "(055) 5550100"):
+        assert PHONE.search(number), number
+
+
+def test_project_states_its_limits():
+    text = load_page().text
+    assert "not declare water safe" in text
+    assert "lower scores for new wells" in text
+    assert "1.5 mg/L" in text and "1.0 mg/L" in text
+
+
+def test_current_course_is_not_shown_as_finished():
+    assert "Working through IBM's RAG and Agentic AI certificate" in load_page().text
 
 
 def test_one_project_picture():
@@ -86,7 +103,7 @@ def test_company_named_once_and_no_repeated_skills():
 
 
 def test_visible_keyboard_focus():
-    assert ":focus-visible" in load_page().html
+    assert re.search(r":focus-visible \{\s*outline: 2px solid", load_page().html)
 
 
 def test_link_preview():
@@ -96,4 +113,5 @@ def test_link_preview():
     assert page.meta["og:image"] == "https://arsx13.github.io/images/high_fluoride_map.png"
     assert page.meta["og:description"] == page.meta["description"]
     assert page.meta["twitter:card"] == "summary_large_image"
-    assert 'rel="icon"' in page.html
+    icon = re.search(r'rel="icon" href="([^"]+)"', page.html)[1]
+    assert " " not in icon
