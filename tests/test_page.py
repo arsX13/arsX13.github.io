@@ -57,10 +57,11 @@ def test_section_order():
     assert load_page().sections == ["experience", "projects", "skills", "education"]
 
 
-def test_intro_has_the_three_facts():
+def test_intro_has_the_two_facts():
     intro = load_page().text.split("Experience")[0]
-    for fact in ("10+", "300+", "2×"):
+    for fact in ("10+", "300+"):
         assert fact in intro
+    assert "2×" not in intro
 
 
 def test_linkedin_is_the_only_main_button():
