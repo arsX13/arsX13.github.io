@@ -301,7 +301,7 @@
     @media print {
       @page {
         size: A4;
-        margin: 14mm 15mm;
+        margin: 12mm 15mm;
       }
 
       html {
@@ -339,7 +339,7 @@
       }
 
       section {
-        padding: 0.9rem 0;
+        padding: 0.75rem 0;
       }
 
       #projects {
@@ -357,6 +357,14 @@
         break-after: avoid;
       }
 
+      ul + h4 {
+        margin-top: 0.5rem;
+      }
+
+      li {
+        margin-top: 0.1rem;
+      }
+
       li,
       .row p,
       .project p,
@@ -368,16 +376,22 @@
         grid-template-columns: 9.5rem 1fr;
       }
 
+      /* Store the PDF's text in reading order */
+      section,
+      .row {
+        position: relative;
+        z-index: 0;
+      }
+
       /* Grid rows don't split between pages, so place the date by hand */
       #experience .row {
         display: block;
-        position: relative;
         padding-left: 11rem;
       }
 
       #experience .row > .date {
-        position: absolute;
-        left: 0;
+        float: left;
+        margin-left: -11rem;
       }
 
       .project {

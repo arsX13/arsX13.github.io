@@ -120,9 +120,9 @@ def test_link_preview():
     assert " " not in icon
 
 
-def pdf_text() -> str:
+def pdf_text(*options: str) -> str:
     """Text of the CV. Needs pdftotext, which Git Bash provides."""
-    command = ["pdftotext", "-enc", "UTF-8", str(CV), "-"]
+    command = ["pdftotext", *options, "-enc", "UTF-8", str(CV), "-"]
     return subprocess.run(command, capture_output=True, check=True).stdout.decode("utf-8")
 
 
@@ -165,3 +165,14 @@ def test_radar_roles_newest_first():
     places = [experience.index(role) for role in roles]
     assert places == sorted(places)
     assert "Databricks" not in experience  # those pipelines ran on-premises
+
+
+def test_cv_reads_in_order_for_scanning_software():
+    text = " ".join(pdf_text("-raw").split())  # raw: the order stored in the file
+    parts = [
+        "Experience", "Jan 2026 – Present", "Freelance", "Dec 2021 – Oct 2025", "DRS RADA Technologies",
+        "Nov 2017 – Aug 2021", "Earlier", "Project", "Predicting unsafe", "Skills", "Education",
+        "2019 – 2023", "M.Sc.", "Currently",
+    ]
+    places = [text.index(part) for part in parts]
+    assert places == sorted(places)
