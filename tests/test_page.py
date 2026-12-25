@@ -1,13 +1,15 @@
 """Checks of the website's index.html. Run with: python -m pytest tests"""
 
 import re
+import subprocess
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 
 INDEX = Path(__file__).parent.parent / "index.html"
+CV = INDEX.with_name("Arseni-Riabkov-CV.pdf")
 LINKEDIN = "https://www.linkedin.com/in/arseni-riabkov/"
-PHONE = re.compile(r"(?:\+|\(?0)\d[\d\s()./-]{7,}\d")
+PHONE = re.compile(r"(?<!\d)(?:\+|\(?0)\d[\d\s()./-]{7,}\d")
 
 
 @dataclass
@@ -116,3 +118,38 @@ def test_link_preview():
     assert page.meta["twitter:card"] == "summary_large_image"
     icon = re.search(r'rel="icon" href="([^"]+)"', page.html)[1]
     assert " " not in icon
+
+
+def pdf_text() -> str:
+    """Text of the CV. Needs pdftotext, which Git Bash provides."""
+    command = ["pdftotext", "-enc", "UTF-8", str(CV), "-"]
+    return subprocess.run(command, capture_output=True, check=True).stdout.decode("utf-8")
+
+
+def test_cv_button():
+    assert CV.name in [a["href"] for a in load_page().links]
+
+
+def test_cv_has_every_point_of_the_page():
+    text = " ".join(pdf_text().split())
+    html = load_page().html
+    points = re.findall(r"<li>(.*?)</li>", html) + re.findall(r"<h3>(.*?)</h3>", html)
+    points += re.findall(r"<h4>([^<]*)", html)
+    assert len(points) > 15
+    for point in points:
+        assert point.strip() in text, point
+
+
+def test_cv_hides_contact_details():
+    text = pdf_text()
+    assert "linkedin.com/in/arseni-riabkov" in text
+    assert "@" not in text and not PHONE.search(text)
+    raw = CV.read_bytes()
+    assert b"/Title" in raw  # the file properties are readable, not compressed
+    assert b"file:" not in raw and b"/Author" not in raw and b"mailto" not in raw
+
+
+def test_cv_has_two_pages_and_keeps_the_project_together():
+    first, second, rest = pdf_text().split("\f")
+    assert not rest.strip()
+    assert "Predicting unsafe fluoride" in second and "Code on GitHub" in second

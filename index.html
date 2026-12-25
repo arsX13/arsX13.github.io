@@ -249,7 +249,11 @@
       text-align: center;
     }
 
-    @media (max-width: 700px) {
+    .print-only {
+      display: none;
+    }
+
+    @media screen and (max-width: 700px) {
       header {
         padding: 2rem 0 1.5rem;
       }
@@ -284,6 +288,90 @@
         margin-left: 0;
       }
     }
+
+    /* The CV: print this page to Arseni-Riabkov-CV.pdf after every change */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 15mm;
+      }
+
+      html {
+        font-size: 10.5pt;
+      }
+
+      body {
+        line-height: 1.4;
+      }
+
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+
+      header {
+        background: none;
+        padding: 0 0 0.75rem;
+      }
+
+      .print-only {
+        display: block;
+        margin-top: 0.4rem;
+      }
+
+      .actions,
+      .facts,
+      figure,
+      footer {
+        display: none;
+      }
+
+      .intro {
+        max-width: none;
+      }
+
+      section {
+        padding: 0.9rem 0;
+      }
+
+      #projects {
+        border-top: 0;
+        break-before: page;
+        padding-top: 0;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      h2,
+      h3,
+      h4 {
+        break-after: avoid;
+      }
+
+      li,
+      .row p,
+      .project p,
+      .compact .row {
+        break-inside: avoid;
+      }
+
+      .row {
+        grid-template-columns: 9.5rem 1fr;
+      }
+
+      .project {
+        display: block;
+        border: 0;
+        padding: 0;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -293,8 +381,10 @@
       <h1>Arseni Riabkov</h1>
       <p class="role">Data Scientist and Field Engineer</p>
       <p class="intro">I build data pipelines and machine learning models, and I've trained customers and integrated radar systems in the field.</p>
+      <p class="print-only"><a href="https://www.linkedin.com/in/arseni-riabkov/">linkedin.com/in/arseni-riabkov</a> · <a href="https://github.com/arsX13">github.com/arsX13</a> · <a href="https://arsx13.github.io/">arsx13.github.io</a></p>
       <div class="actions">
         <a href="https://www.linkedin.com/in/arseni-riabkov/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        <a href="Arseni-Riabkov-CV.pdf" download class="btn btn-secondary">Download CV</a>
         <a href="https://github.com/arsX13" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
       </div>
       <dl class="facts">
