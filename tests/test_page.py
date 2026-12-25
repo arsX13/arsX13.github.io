@@ -172,7 +172,7 @@ def test_cv_reads_in_order_for_scanning_software():
     parts = [
         "Experience", "Jan 2026 – Present", "Freelance", "Dec 2021 – Oct 2025", "DRS RADA Technologies",
         "Nov 2017 – Aug 2021", "Earlier", "Project", "Predicting unsafe", "Skills", "Education",
-        "2019 – 2023", "M.Sc.", "Currently",
+        "2019 – 2024", "M.Sc.", "Currently",
     ]
     places = [text.index(part) for part in parts]
     assert places == sorted(places)
