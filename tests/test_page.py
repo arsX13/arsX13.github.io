@@ -153,3 +153,15 @@ def test_cv_has_two_pages_and_keeps_the_project_together():
     first, second, rest = pdf_text().split("\f")
     assert not rest.strip()
     assert "Predicting unsafe fluoride" in second and "Code on GitHub" in second
+
+
+def test_radar_roles_newest_first():
+    experience = load_page().text.split("Experience", 1)[1].split("Project", 1)[0]
+    roles = [
+        "Data Engineer Oct 2024 – Oct 2025",
+        "Data Scientist May 2023 – Oct 2024",
+        "Field Engineer Dec 2021 – May 2023",
+    ]
+    places = [experience.index(role) for role in roles]
+    assert places == sorted(places)
+    assert "Databricks" not in experience  # those pipelines ran on-premises

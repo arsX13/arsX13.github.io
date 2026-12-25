@@ -258,6 +258,14 @@
         padding: 2rem 0 1.5rem;
       }
 
+      .actions {
+        gap: 0.5rem;
+      }
+
+      .btn {
+        padding: 0.6rem 0.9rem;
+      }
+
       .facts,
       .row,
       .project {
@@ -297,7 +305,7 @@
       }
 
       html {
-        font-size: 10.5pt;
+        font-size: 10pt;
       }
 
       body {
@@ -335,9 +343,7 @@
       }
 
       #projects {
-        border-top: 0;
-        break-before: page;
-        padding-top: 0;
+        break-inside: avoid;
       }
 
       h2 {
@@ -360,6 +366,18 @@
 
       .row {
         grid-template-columns: 9.5rem 1fr;
+      }
+
+      /* Grid rows don't split between pages, so place the date by hand */
+      #experience .row {
+        display: block;
+        position: relative;
+        padding-left: 11rem;
+      }
+
+      #experience .row > .date {
+        position: absolute;
+        left: 0;
       }
 
       .project {
@@ -404,10 +422,12 @@
         <div>
           <h3>Freelance</h3>
           <h4>Data Scientist</h4>
+          <p>Designed and delivered a data solution for a university research project, from raw survey exports to publication-ready analysis.</p>
           <ul>
-            <li>Support and advise researchers at the University of Konstanz.</li>
-            <li>Develop data infrastructure, pipelines and interactive dashboards.</li>
-            <li>Teach good coding practices.</li>
+            <li>Built a configurable Python pipeline that cleans SoSci Survey exports with fuzzy matching and makes them ready for analysis.</li>
+            <li>Developed a no-code analytics app in Streamlit and Plotly for charts, maps and figure export, with SQL filtering in DuckDB.</li>
+            <li>Prototyped quickly with AI-assisted development (Claude Code), then refactored for maintainability.</li>
+            <li>Wrote the user documentation and trained the user one-on-one.</li>
           </ul>
         </div>
       </article>
@@ -416,19 +436,28 @@
         <p class="date">Dec 2021 – Oct 2025</p>
         <div>
           <h3>DRS RADA Technologies</h3>
-          <h4>Data Scientist <span class="date">May 2023 – Oct 2025</span></h4>
+          <h4>Data Engineer <span class="date">Oct 2024 – Oct 2025</span></h4>
           <ul>
-            <li>Built production data pipelines in Databricks with SQL, pandas and Airflow for more than 300 radar experiments, doubling processing speed.</li>
-            <li>Wrote a tool that decodes complex binary radar messages for model training and visualization.</li>
-            <li>Built a performance analysis tool for an AI system with MLflow, Plotly and DBSCAN clustering.</li>
-            <li>Designed dashboards that explained results to technical and non-technical teams.</li>
+            <li>Built data pipelines in Python, SQL and PySpark for more than 300 radar experiments, each with millions of data points. They ran about twice as fast as the old ones and were later used in the cloud.</li>
+            <li>Improved an SQL pipeline that compared targets' GPS logs with the radar's tracks to find the relevant targets in each experiment.</li>
+            <li>Kept developing the tool that decodes binary radar messages.</li>
+          </ul>
+          <h4>Data Scientist <span class="date">May 2023 – Oct 2024</span></h4>
+          <ul>
+            <li>Analyzed raw radar signals and ran unsupervised learning projects that improved feature engineering.</li>
+            <li>Built a performance analysis tool for the AI system with MLflow, Plotly and DBSCAN clustering.</li>
+            <li>Wrote a tool that turns binary radar messages into data for model training and visualization.</li>
+            <li>Investigated customer-reported issues with the AI system, found where its decisions went wrong, and explained the findings to Customer Success and Product.</li>
+            <li>Built dashboards in Plotly and Dash for engineers and non-technical teams.</li>
           </ul>
           <h4>Field Engineer <span class="date">Dec 2021 – May 2023</span></h4>
           <ul>
-            <li>Delivered training, demos and integration support to customers in more than 10 countries.</li>
-            <li>Led field testing of more than five radar systems in development, solving integration issues in real time.</li>
-            <li>Set up radar systems to match customers' needs, and wrote the training programs for customers and colleagues.</li>
-            <li>Was the main technical contact between the AI, customer success and system engineering teams.</li>
+            <li>Supported about 10 customers and was the main technical contact for 3 to 4 of them.</li>
+            <li>Trained customers, gave demos (including pre-sales) and supported integration in more than 10 countries.</li>
+            <li>Configured radar systems to each customer's requirements and fixed integration problems on site and remotely, sometimes during live use.</li>
+            <li>Tracked recurring customer issues in Jira and brought the root causes to Customer Success, Product and the AI team.</li>
+            <li>Wrote training programs for customers and colleagues.</li>
+            <li>Planned radar field experiments, analyzed the results and presented them to stakeholders.</li>
           </ul>
         </div>
       </article>
@@ -467,8 +496,8 @@
     <section id="skills" class="compact">
       <h2>Skills</h2>
       <dl>
-        <div class="row"><dt>Data and machine learning</dt><dd>Python, SQL, PySpark, pandas, scikit-learn, TensorFlow, PyTorch, MLflow, Databricks, Airflow, Azure, Plotly, Dash, Git</dd></div>
-        <div class="row"><dt>Customers and field work</dt><dd>Technical demos, customer training, solution design, system integration, field testing</dd></div>
+        <div class="row"><dt>Data and machine learning</dt><dd>Python, SQL, PySpark, pandas, scikit-learn, TensorFlow, PyTorch, MLflow, Databricks, Airflow, Azure, DuckDB, Plotly, Dash, Streamlit, Git</dd></div>
+        <div class="row"><dt>Customers and field work</dt><dd>Technical demos, customer training, technical support, solution design, system integration, field testing, Jira</dd></div>
         <div class="row"><dt>Languages</dt><dd>English and Hebrew (native), Russian (fluent), German (A2)</dd></div>
       </dl>
     </section>
