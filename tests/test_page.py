@@ -96,7 +96,7 @@ def test_current_course_is_not_shown_as_finished():
 
 def test_project_pictures():
     images = load_page().images
-    assert [i["src"] for i in images] == ["images/high_fluoride_map.png", "images/family_tree_connection.png"]
+    assert [i["src"] for i in images] == ["images/high_fluoride_map.png", "images/family_tree_overview.png"]
     for image in images:
         assert (INDEX.parent / image["src"]).is_file()
         assert image["alt"] and image["width"] and image["height"] and image["loading"] == "lazy"
