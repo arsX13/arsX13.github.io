@@ -94,8 +94,39 @@ def test_current_course_is_not_shown_as_finished():
     assert "Working through IBM's RAG and Agentic AI certificate" in load_page().text
 
 
-def test_one_project_picture():
-    assert [i["src"] for i in load_page().images] == ["images/high_fluoride_map.png"]
+def test_project_pictures():
+    images = load_page().images
+    assert [i["src"] for i in images] == ["images/high_fluoride_map.png", "images/family_tree_connection.png"]
+    for image in images:
+        assert (INDEX.parent / image["src"]).is_file()
+        assert image["alt"] and image["width"] and image["height"] and image["loading"] == "lazy"
+
+
+def test_projects_scroll_sideways():
+    html = load_page().html
+    assert re.search(r'class="carousel" role="region" aria-label="[^"]+" tabindex="0"', html)
+    assert "scroll-snap-type: x mandatory" in html
+    assert 'aria-label="Previous project"' in html and 'aria-label="Next project"' in html
+    assert re.search(r'class="carousel-nav" hidden', html)  # shown only once the script runs
+
+
+def test_family_tree_demo():
+    page = load_page()
+    assert "family-tree-demo/" in [a["href"] for a in page.links]
+    assert (INDEX.parent / "family-tree-demo" / "index.html").is_file()
+    assert (INDEX.parent / "family-tree-demo" / "data.enc.json").is_file()
+    assert "Everyone in the demo is made up" in page.text
+    assert "birch river samovar lantern" in page.text
+    assert "anyone who has it can read the whole tree" in page.text  # its limit
+    demo = (INDEX.parent / "family-tree-demo" / "index.html").read_text(encoding="utf-8")
+    assert 'name="robots" content="noindex' in demo
+
+
+def test_family_tree_stays_off_the_cv():
+    html = load_page().html
+    assert '<article class="project screen-only" id="family-tree">' in html
+    print_css = html.split("@media print", 1)[1]
+    assert ".screen-only" in print_css
 
 
 def test_company_named_once_and_no_repeated_skills():
@@ -132,7 +163,7 @@ def test_cv_button():
 
 def test_cv_has_every_point_of_the_page():
     text = " ".join(pdf_text().split())
-    html = load_page().html
+    html = re.sub(r'<article class="project screen-only".*?</article>', "", load_page().html, flags=re.S)
     points = re.findall(r"<li>(.*?)</li>", html) + re.findall(r"<h3>(.*?)</h3>", html)
     points += re.findall(r"<h4>([^<]*)", html)
     assert len(points) > 15

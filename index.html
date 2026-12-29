@@ -241,6 +241,92 @@
       font-size: 0.875rem;
     }
 
+    .project .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+    }
+
+    .demo-note {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.8rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Projects: one card at a time, scrolled sideways */
+    .projects-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .projects-head h2 {
+      margin-bottom: 0;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .carousel-nav button {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .carousel-nav button:hover:not(:disabled) {
+      background: var(--border);
+    }
+
+    .carousel-nav button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(100% - 3.5rem);
+      align-items: start;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      padding-bottom: 0.75rem;
+      border-radius: 12px;
+    }
+
+    .carousel > .project {
+      scroll-snap-align: start;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel {
+        scroll-behavior: auto;
+      }
+    }
+
     footer {
       border-top: 1px solid var(--border);
       color: var(--muted);
@@ -291,6 +377,10 @@
         padding: 1rem;
       }
 
+      .carousel {
+        grid-auto-columns: calc(100% - 2rem);
+      }
+
       h4 .date {
         display: block;
         margin-left: 0;
@@ -330,8 +420,16 @@
       .actions,
       .facts,
       figure,
-      footer {
+      footer,
+      .carousel-nav,
+      .screen-only {
         display: none;
+      }
+
+      .carousel {
+        display: block;
+        overflow: visible;
+        padding: 0;
       }
 
       .intro {
@@ -489,8 +587,16 @@
     </section>
 
     <section id="projects">
-      <h2>Project</h2>
+      <div class="projects-head">
+        <h2>Projects</h2>
+        <div class="carousel-nav" hidden>
+          <button type="button" data-step="-1" aria-label="Previous project">←</button>
+          <span aria-live="polite"><span data-current>1</span> of <span data-total>2</span></span>
+          <button type="button" data-step="1" aria-label="Next project">→</button>
+        </div>
+      </div>
 
+      <div class="carousel" role="region" aria-label="Projects, scroll sideways for more" tabindex="0">
       <article class="project">
         <figure>
           <img src="images/high_fluoride_map.png" width="1600" height="867" loading="lazy" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." />
@@ -505,6 +611,24 @@
           <p><a href="https://github.com/arsX13/fluoride-classifier" target="_blank" rel="noopener">Code on GitHub ↗</a></p>
         </div>
       </article>
+
+      <article class="project screen-only" id="family-tree">
+        <figure>
+          <img src="images/family_tree_connection.png" width="1920" height="1140" loading="lazy" alt="The family tree website with a person's card open. It shows their dates, a short story, and the six-step path that connects them to the viewer, highlighted in the tree." />
+          <figcaption>The live demo, with made-up people: open anyone to read their story and see how you're related.</figcaption>
+        </figure>
+        <div>
+          <h3>A private family tree website, built from a Google Sheet</h3>
+          <p>A password-protected family tree for relatives who aren't technical. The owner keeps the data in a Google Sheet; every night it's rebuilt, encrypted and published, with no server or database to run.</p>
+          <p>Visitors see how they're related to anyone, search in English or Russian, and zoom out from people to households to whole families. They suggest changes with a Google Form, and the owner approves them from a menu in the sheet.</p>
+          <p>The data is encrypted in the build (AES-256, key from 600,000 rounds of PBKDF2) and unlocked only in the visitor's browser, so the host stores nothing readable. Covered by 620 unit tests and browser tests.</p>
+          <p>One shared family password protects it, so anyone who has it can read the whole tree.</p>
+          <p class="tools">TypeScript · React · React Flow · ELK · Web Crypto · Google Sheets API · Apps Script · GitHub Actions · Cloudflare Pages · Vitest · Playwright</p>
+          <p class="demo-note">Everyone in the demo is made up. Password: <code>birch river samovar lantern</code></p>
+          <p class="links"><a href="family-tree-demo/" target="_blank" rel="noopener">Open the live demo ↗</a><a href="https://github.com/arsX13/family-tree-trial" target="_blank" rel="noopener">Code of the first version ↗</a></p>
+        </div>
+      </article>
+      </div>
     </section>
 
     <section id="skills" class="compact">
@@ -562,6 +686,35 @@
   <footer>
     <div class="container">© 2026 Arseni Riabkov</div>
   </footer>
+
+  <script>
+    // Arrow buttons and a counter for the projects; scrolling, swiping and the keyboard work without them
+    document.querySelectorAll(".carousel").forEach((track) => {
+      const nav = track.parentElement.querySelector(".carousel-nav");
+      const cards = [...track.children];
+      if (!nav || cards.length < 2) return;
+      const [prev, next] = nav.querySelectorAll("button");
+      const current = nav.querySelector("[data-current]");
+      nav.querySelector("[data-total]").textContent = cards.length;
+      nav.hidden = false;
+
+      const index = () => Math.round(track.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft));
+      const update = () => {
+        const i = Math.min(Math.max(index(), 0), cards.length - 1);
+        current.textContent = i + 1;
+        prev.disabled = i === 0;
+        next.disabled = i === cards.length - 1;
+      };
+      nav.addEventListener("click", (event) => {
+        const step = Number(event.target.closest("button")?.dataset.step);
+        if (!step) return;
+        const target = cards[Math.min(Math.max(index() + step, 0), cards.length - 1)];
+        track.scrollTo({ left: target.offsetLeft - cards[0].offsetLeft });
+      });
+      track.addEventListener("scroll", update, { passive: true });
+      update();
+    });
+  </script>
 
 </body>
 </html>

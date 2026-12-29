@@ -1,0 +1,116 @@
+{
+  "dataUrl": "./data.enc.json",
+  "stringsUrl": "./config/strings.json",
+
+  "zoom": {
+    "min": 0.03,
+    "max": 2,
+    "start": 1,
+    "meButton": 1,
+    "searchJump": 1,
+    "buttonStep": 1.2,
+    "wheel": { "perPixel": 0.002, "perLine": 0.05, "perPage": 1, "pinchBoost": 10 },
+    "moveMs": 500,
+    "fadeMs": 220
+  },
+
+  "stages": [
+    { "id": "people", "fromZoom": 0.45, "view": "people" },
+    { "id": "names", "fromZoom": 0.3, "view": "people", "compactNames": { "width": 240, "height": 124, "lineHeight": 1.1 } },
+    {
+      "id": "households", "fromZoom": 0.12, "view": "bubbles",
+      "grouping": "household", "placement": "rows", "lines": "orthogonal", "clickZoom": 0.6,
+      "bubble": { "width": 900, "height": 480, "rowStretch": 2.2, "gap": 60, "border": 8, "radius": 60, "padding": 8, "labelPx": 16, "countRatio": 0.7, "lineHeight": 1.15 }
+    },
+    {
+      "id": "families", "fromZoom": 0, "view": "bubbles", "basedOn": "households",
+      "grouping": "surname", "placement": "spread", "lines": "straight", "clickZoom": 0.2,
+      "bubble": { "width": 1500, "height": 500, "rowStretch": 1, "gap": 300, "border": 14, "radius": 140, "padding": 20, "labelPx": 16, "countRatio": 0.7, "lineHeight": 1.15, "maxRounds": 300 }
+    }
+  ],
+
+  "canvas": { "gridGap": 24, "gridColor": "#e4e2dc", "tooltipOffset": 14, "searchResults": 12, "fitPadding": 0.1, "minLabelPx": 16, "minCountPx": 14, "minLinePx": 1.5, "readableDownTo": 0.08, "minLineScreenPx": 24 },
+
+  "tree": {
+    "boxWidth": 240,
+    "boxHeight": 124,
+    "partnerGap": 56,
+    "rowGap": 140,
+    "blockGap": 60,
+    "dotSize": 10,
+    "singleParentDotDrop": 14,
+    "farPartnerLaneStart": 12,
+    "farPartnerLaneStep": 12,
+    "siblingBarAbove": 18,
+    "siblingBarLanes": 3,
+    "siblingBarLaneStep": 9,
+    "elk": {
+      "elk.algorithm": "layered",
+      "elk.direction": "DOWN",
+      "elk.layered.layering.strategy": "NETWORK_SIMPLEX",
+      "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX"
+    }
+  },
+
+  "households": {
+    "parentLinkOrder": ["birth", "adoptive"],
+    "ignoreChildlessCoParents": true
+  },
+
+  "surnames": {
+    "source": "en",
+    "hyphenPart": "first",
+    "suffixRules": [
+      ["(ov|ev|in|yn)a$", "$1"],
+      ["skaya$", "sky"],
+      ["(ов|ев|ин|ын)а$", "$1"],
+      ["ская$", "ский"]
+    ],
+    "ruPlural": [
+      ["(ов|ев|ин|ын)$", "$1ы"],
+      ["ский$", "ские"]
+    ]
+  },
+
+  "lines": {
+    "hitWidth": 24,
+    "bubbleHitWidth": 30,
+    "zoomThickness": 1.2,
+    "maxThicken": 3,
+    "bubbleBaseWidth": 2,
+    "bubbleMaxWidth": 8,
+    "mixedStyle": "birth",
+    "orthogonal": { "lanes": 3, "laneStep": 24 },
+    "straight": { "clearance": 30, "detourStep": 300, "detourMax": 3000, "turnCost": 300 },
+    "highlight": {
+      "hover": { "stroke": "#1d4ed8", "strokeWidth": 5, "opacity": 1 },
+      "path": { "stroke": "#c2410c", "strokeWidth": 5 },
+      "dimOpacity": 0.35
+    },
+    "styles": {
+      "married": { "stroke": "#5f6670", "strokeWidth": 2 },
+      "partner": { "stroke": "#5f6670", "strokeWidth": 2, "strokeDasharray": "12 4 2 4" },
+      "divorced": { "stroke": "#5f6670", "strokeWidth": 2, "strokeDasharray": "8 6" },
+      "birth": { "stroke": "#8a919a", "strokeWidth": 2 },
+      "adoptive": { "stroke": "#4b5563", "strokeWidth": 3.5, "strokeDasharray": "0.1 8", "strokeLinecap": "round" },
+      "parents": "partner"
+    }
+  },
+
+  "legend": {
+    "order": [
+      { "type": "married", "label": "married" },
+      { "type": "divorced", "label": "divorced" },
+      { "type": "partner", "label": "partners" },
+      { "type": "adoptive", "label": "adopted" }
+    ],
+    "swatch": { "width": 44, "height": 10 }
+  },
+
+  "ui": { "baseFontPx": 18, "minButtonPx": 48, "bottomSheetBelowPx": 768, "whoResults": 12 },
+
+  "form": {
+    "idPlaceholder": "PERSON_ID",
+    "typeValues": { "newPerson": "New person", "correction": "Correction", "story": "Story" }
+  }
+}
