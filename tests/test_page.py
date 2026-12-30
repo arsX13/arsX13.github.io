@@ -95,11 +95,18 @@ def test_current_course_is_not_shown_as_finished():
 
 
 def test_project_pictures():
-    images = load_page().images
-    assert [i["src"] for i in images] == ["images/high_fluoride_map.png", "images/family_tree_overview.png"]
+    images = [i for i in load_page().images if "src" in i]  # the overlay's picture is filled in on click
+    assert [i["src"] for i in images] == ["images/high_fluoride_map.png", "images/family_tree_connection.png"]
     for image in images:
         assert (INDEX.parent / image["src"]).is_file()
         assert image["alt"] and image["width"] and image["height"] and image["loading"] == "lazy"
+
+
+def test_project_pictures_enlarge():
+    html = load_page().html
+    for src in ("images/high_fluoride_map.png", "images/family_tree_connection.png"):
+        assert f'<a href="{src}" class="zoomable"' in html
+    assert '<dialog class="lightbox"' in html and 'aria-label="Close"' in html
 
 
 def test_projects_scroll_sideways():

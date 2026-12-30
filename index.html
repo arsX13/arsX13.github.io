@@ -231,6 +231,76 @@
       height: auto;
     }
 
+    .zoomable {
+      display: block;
+      position: relative;
+      cursor: zoom-in;
+      border-radius: 6px;
+    }
+
+    .zoomable::after {
+      content: "⤢ Enlarge";
+      position: absolute;
+      right: 0.5rem;
+      bottom: 0.5rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .zoomable:hover::after,
+    .zoomable:focus-visible::after {
+      opacity: 1;
+    }
+
+    .lightbox {
+      max-width: 96vw;
+      max-height: 94vh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 96vw;
+      max-height: calc(94vh - 3rem);
+      width: auto;
+      height: auto;
+    }
+
+    .lightbox p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      padding: 0.6rem 3.5rem 0.75rem 1rem;
+      max-width: 96vw;
+    }
+
+    .lightbox button {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
     figcaption {
       color: var(--muted);
       font-size: 0.875rem;
@@ -599,7 +669,7 @@
       <div class="carousel" role="region" aria-label="Projects, scroll sideways for more" tabindex="0">
       <article class="project">
         <figure>
-          <img src="images/high_fluoride_map.png" width="1600" height="867" loading="lazy" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." />
+          <a href="images/high_fluoride_map.png" class="zoomable" aria-label="Enlarge the picture"><img src="images/high_fluoride_map.png" width="1600" height="867" loading="lazy" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." /></a>
           <figcaption>Samples above the World Health Organization's guideline of 1.5 mg/L (left) and the Indian standard of 1.0 mg/L (right), 2001–2018.</figcaption>
         </figure>
         <div>
@@ -614,8 +684,8 @@
 
       <article class="project screen-only" id="family-tree">
         <figure>
-          <img src="images/family_tree_overview.png" width="2160" height="1350" loading="lazy" alt="The family tree website zoomed out to 50%: four generations of made-up relatives as name cards joined by lines, with the viewer's own card marked You and a legend for married, divorced, partner and adopted lines." />
-          <figcaption>The live demo at 50% zoom, with made-up people: four generations, the viewer marked "You", and line styles for marriages, divorces, partners and adoptions.</figcaption>
+          <a href="images/family_tree_connection.png" class="zoomable" aria-label="Enlarge the picture"><img src="images/family_tree_connection.png" width="2160" height="1350" loading="lazy" alt="The family tree website at 60% zoom. The viewer, Daniel, has opened a cousin, Lily: the path between them through their shared grandfather Dmitry is highlighted in orange, and the side panel spells out the four steps." /></a>
+          <figcaption>The live demo at 60% zoom, with made-up people: open any relative to see exactly how you're connected, through your closest shared ancestor.</figcaption>
         </figure>
         <div>
           <h3>A private family tree website, built from a Google Sheet</h3>
@@ -687,7 +757,31 @@
     <div class="container">© 2026 Arseni Riabkov</div>
   </footer>
 
+  <dialog class="lightbox" aria-label="Enlarged picture">
+    <img alt="" />
+    <p></p>
+    <button type="button" aria-label="Close">×</button>
+  </dialog>
+
   <script>
+    // Project pictures open full size in an overlay; without the script the link opens the file itself
+    const lightbox = document.querySelector(".lightbox");
+    if (lightbox.showModal) {
+      const [big, caption, close] = [lightbox.querySelector("img"), lightbox.querySelector("p"), lightbox.querySelector("button")];
+      document.querySelectorAll(".zoomable").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const small = link.querySelector("img");
+          big.src = link.href;
+          big.alt = small.alt;
+          caption.textContent = link.closest("figure").querySelector("figcaption")?.textContent || "";
+          lightbox.showModal();
+        });
+      });
+      close.addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+    }
+
     // Arrow buttons and a counter for the projects; scrolling, swiping and the keyboard work without them
     document.querySelectorAll(".carousel").forEach((track) => {
       const nav = track.parentElement.querySelector(".carousel-nav");
