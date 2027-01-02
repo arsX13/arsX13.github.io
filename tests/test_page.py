@@ -19,6 +19,7 @@ class Page:
     text: str = ""
     links: list[dict[str, str]] = field(default_factory=list)
     images: list[dict[str, str]] = field(default_factory=list)
+    videos: list[dict[str, str]] = field(default_factory=list)
     meta: dict[str, str] = field(default_factory=dict)
 
 
@@ -38,6 +39,8 @@ class _Reader(HTMLParser):
             self.page.links.append(values)
         elif tag == "img":
             self.page.images.append(values)
+        elif tag == "video":
+            self.page.videos.append(values)
         elif tag == "meta":
             name = values.get("property") or values.get("name")
             if name:
@@ -95,6 +98,8 @@ def test_current_course_is_not_shown_as_finished():
 
 
 def test_project_pictures():
+    assert [v["poster"] for v in load_page().videos] == ["images/agenthub-poster.jpg"]
+    assert (INDEX.parent / "images" / "agenthub-poster.jpg").is_file()
     images = [i for i in load_page().images if "src" in i]  # the overlay's picture is filled in on click
     assert [i["src"] for i in images] == ["images/high_fluoride_map.png", "images/family_tree_connection.png"]
     for image in images:
@@ -115,6 +120,52 @@ def test_projects_scroll_sideways():
     assert "scroll-snap-type: x mandatory" in html
     assert 'aria-label="Previous project"' in html and 'aria-label="Next project"' in html
     assert re.search(r'class="carousel-nav" hidden', html)  # shown only once the script runs
+
+
+def agenthub_card() -> str:
+    return re.search(r'<article [^>]*id="agenthub">.*?</article>', load_page().html, re.S)[0]
+
+
+def test_agenthub_is_the_first_project_and_off_the_cv():
+    first = re.search(r'<article class="project[^>]*>', load_page().html)[0]
+    assert first == '<article class="project screen-only" id="agenthub">'
+
+
+def test_agenthub_video():
+    video = load_page().videos[0]
+    for name in ("muted", "loop", "playsinline", "controls", "aria-label"):
+        assert name in video, name
+    assert "autoplay" not in video  # the script decides, so reduced motion is respected
+    assert video["preload"] == "none"
+    assert video["src"] == "videos/agenthub-demo.mp4"
+    assert video["poster"] == "images/agenthub-poster.jpg"
+    assert re.search(r"<video.*<figcaption>[^<]+</figcaption>", agenthub_card(), re.S)
+    script = load_page().html.split("<script>", 1)[1]
+    assert "IntersectionObserver" in script and "prefers-reduced-motion: reduce" in script
+
+
+def test_agenthub_links_and_files_resolve():
+    card = agenthub_card()
+    targets = re.findall(r'(?:href|src|poster)="([^"]+)"', card)
+    assert "https://github.com/arsX13/agenthub" in targets
+    assert '<a href="videos/agenthub-demo.mp4"' in card
+    for target in targets:
+        assert target.startswith("https://") or (INDEX.parent / target).is_file(), target
+
+
+def test_agenthub_states_its_figures_and_limit():
+    card = agenthub_card()
+    for words in (
+        "The program decides, not the model", "none of the 7", "18 of 28", "$0.04",
+        "over 2,200 automated tests", "7 of 15",
+    ):
+        assert words in card, words
+
+
+def test_projects_counter_matches_the_cards():
+    html = load_page().html
+    assert html.count('<article class="project') == 3
+    assert "<span data-total>3</span>" in html
 
 
 def test_family_tree_demo():

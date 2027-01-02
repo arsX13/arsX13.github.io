@@ -225,7 +225,8 @@
       margin-top: 0.6rem;
     }
 
-    .project img {
+    .project img,
+    .project video {
       display: block;
       width: 100%;
       height: auto;
@@ -661,12 +662,28 @@
         <h2>Projects</h2>
         <div class="carousel-nav" hidden>
           <button type="button" data-step="-1" aria-label="Previous project">←</button>
-          <span aria-live="polite"><span data-current>1</span> of <span data-total>2</span></span>
+          <span aria-live="polite"><span data-current>1</span> of <span data-total>3</span></span>
           <button type="button" data-step="1" aria-label="Next project">→</button>
         </div>
       </div>
 
       <div class="carousel" role="region" aria-label="Projects, scroll sideways for more" tabindex="0">
+      <article class="project screen-only" id="agenthub">
+        <figure>
+          <video src="videos/agenthub-demo.mp4" poster="images/agenthub-poster.jpg" width="1280" height="800" muted loop playsinline controls preload="none" aria-label="AgentHub demo video, no sound"></video>
+          <figcaption>A tour with made-up data: a cited answer, a refusal, setting up a new agent, an email summary, the paper trader and the record of every run.</figcaption>
+        </figure>
+        <div>
+          <h3>AgentHub: safe AI agents on your own computer</h3>
+          <p>A web app with a document expert that cites the page, and a paper trader that must follow its own rulebook.</p>
+          <p>The program decides, not the model: agents use allowed tools only, under spending caps, and risky steps wait for approval.</p>
+          <p>Measured on claim-checked answers: it answered none of the 7 questions the documents don't cover, 18 of 28 passed overall, and the run cost $0.04. Backed by over 2,200 automated tests.</p>
+          <p>The claim checker is strict: it sometimes moves a correct claim to "missing", so only 7 of 15 answerable questions passed.</p>
+          <p class="tools">Python · FastAPI · LangGraph · Claude API · Ollama · RAG · sqlite-vec · SQLite · Docker · pytest · Pyright</p>
+          <p class="links"><a href="https://github.com/arsX13/agenthub" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="videos/agenthub-demo.mp4" target="_blank" rel="noopener">Watch the full demo ↗</a></p>
+        </div>
+      </article>
+
       <article class="project">
         <figure>
           <a href="images/high_fluoride_map.png" class="zoomable" aria-label="Enlarge the picture"><img src="images/high_fluoride_map.png" width="1600" height="867" loading="lazy" alt="Two maps of India with a dot for every sample high in fluoride, above 1.5 mg/L and above 1.0 mg/L. Both are densest in the north-west and south." /></a>
@@ -808,6 +825,17 @@
       track.addEventListener("scroll", update, { passive: true });
       update();
     });
+    // The demo video plays only while on screen, and never by itself if the visitor asks for less motion.
+    // In print the card is hidden, so it is never on screen there.
+    if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const watcher = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll(".project video").forEach((video) => watcher.observe(video));
+    }
   </script>
 
 </body>
