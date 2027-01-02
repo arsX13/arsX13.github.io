@@ -142,6 +142,8 @@ def test_agenthub_video():
     assert re.search(r"<video.*<figcaption>[^<]+</figcaption>", agenthub_card(), re.S)
     script = load_page().html.split("<script>", 1)[1]
     assert "IntersectionObserver" in script and "prefers-reduced-motion: reduce" in script
+    # a visitor's own pause is kept: the video is then no longer watched
+    assert 'addEventListener("pause"' in script and "watcher.unobserve(video)" in script
 
 
 def test_agenthub_links_and_files_resolve():
@@ -156,8 +158,9 @@ def test_agenthub_links_and_files_resolve():
 def test_agenthub_states_its_figures_and_limit():
     card = agenthub_card()
     for words in (
-        "The program decides, not the model", "none of the 7", "18 of 28", "$0.04",
-        "over 2,200 automated tests", "7 of 15",
+        "The program decides, not the model", "none of the 7 questions the documents don't cover got an answer that claimed to be backed",
+        "18 of 28", "$0.04",
+        "over 2,290 automated tests", "7 of 15",
     ):
         assert words in card, words
 

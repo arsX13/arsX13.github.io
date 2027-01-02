@@ -677,7 +677,7 @@
           <h3>AgentHub: safe AI agents on your own computer</h3>
           <p>A web app with a document expert that cites the page, and a paper trader that must follow its own rulebook.</p>
           <p>The program decides, not the model: agents use allowed tools only, under spending caps, and risky steps wait for approval.</p>
-          <p>Measured on claim-checked answers: it answered none of the 7 questions the documents don't cover, 18 of 28 passed overall, and the run cost $0.04. Backed by over 2,200 automated tests.</p>
+          <p>Measured on claim-checked answers: none of the 7 questions the documents don't cover got an answer that claimed to be backed; 18 of 28 passed overall, and the run cost $0.04. Backed by over 2,290 automated tests.</p>
           <p>The claim checker is strict: it sometimes moves a correct claim to "missing", so only 7 of 15 answerable questions passed.</p>
           <p class="tools">Python · FastAPI · LangGraph · Claude API · Ollama · RAG · sqlite-vec · SQLite · Docker · pytest · Pyright</p>
           <p class="links"><a href="https://github.com/arsX13/agenthub" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="videos/agenthub-demo.mp4" target="_blank" rel="noopener">Watch the full demo ↗</a></p>
@@ -826,15 +826,22 @@
       update();
     });
     // The demo video plays only while on screen, and never by itself if the visitor asks for less motion.
-    // In print the card is hidden, so it is never on screen there.
+    // Once the visitor pauses it, it is left alone. In print the card is hidden, so it is never on screen there.
     if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const pausedHere = new WeakSet(); // pauses the observer made, whose event is still to come
       const watcher = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
           if (isIntersecting) target.play().catch(() => {});
-          else target.pause();
+          else if (!target.paused) {
+            pausedHere.add(target);
+            target.pause();
+          }
         });
       }, { threshold: 0.5 });
-      document.querySelectorAll(".project video").forEach((video) => watcher.observe(video));
+      document.querySelectorAll(".project video").forEach((video) => {
+        video.addEventListener("pause", () => { if (!pausedHere.delete(video)) watcher.unobserve(video); });
+        watcher.observe(video);
+      });
     }
   </script>
 
