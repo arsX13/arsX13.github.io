@@ -839,7 +839,9 @@
         });
       }, { threshold: 0.5 });
       document.querySelectorAll(".project video").forEach((video) => {
-        video.addEventListener("pause", () => { if (!pausedHere.delete(video)) watcher.unobserve(video); });
+        // A pause in a hidden tab is the browser's own, so it doesn't count as the visitor's.
+        video.addEventListener("pause", () => { if (!pausedHere.delete(video) && !document.hidden) watcher.unobserve(video); });
+        video.addEventListener("play", () => watcher.observe(video));
         watcher.observe(video);
       });
     }

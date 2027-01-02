@@ -144,6 +144,10 @@ def test_agenthub_video():
     assert "IntersectionObserver" in script and "prefers-reduced-motion: reduce" in script
     # a visitor's own pause is kept: the video is then no longer watched
     assert 'addEventListener("pause"' in script and "watcher.unobserve(video)" in script
+    # a pause in a hidden tab is the browser's, not the visitor's
+    assert "document.hidden" in script
+    # playing it again hands it back to the observer
+    assert 'addEventListener("play", () => watcher.observe(video))' in script
 
 
 def test_agenthub_links_and_files_resolve():
